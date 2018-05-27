@@ -29,14 +29,16 @@ Not decided.
 
 # Messages:
 ## Messages:
-
+Client and server communicate through messages. We follow the same format for messages. Each message contains two parts:
+type and data
 ### General format
 ```
-socket.emit(var1, var2)
-client < - > server
-var1: type, 
-var2: data
-socket.emit(“ACTION_TYPE”,  { DATA: ‘’});
+type: String
+data: Object
+```
+For example:
+```
+socket.emit('ACTION_TYPE',  { response: 'yes'});
 ```
 
 ## Client messages for rooms
@@ -78,6 +80,7 @@ Host kick another client
 ```
 type: KICK
 data: { userId: '12345' }
+// userId is another user's id
 ```
 
 Client create room
@@ -193,16 +196,23 @@ Game state update
 ```
 type: GAME_STATE
 data: {...}
-
 ```
 
 
 
 
 # Game state
+The state of the game is composed of two parts. The static part and the dynamic part. 
+
+The static game states can be initialized at the beginning of the game. We don't need to recalculate them throughout the game. Some static states include the connectivity among tiles, neighborhoods.
+
+The dynamic game states are updated throughout the game and whenever they are updated, server will push new game states to client. Server will always push the current game state to clients, instead of just the diff for the last update. This is to make sure that even if a client disconnect for a while, it can still receive the whole game states that it needs. Some dynamic states include players' cash value, properties' rents and ownership.
+ 
+Server stores all the game state. When it needs to update a client, it extracts out a portion that a client needs. For example, if we have a client that only displays the current leaderboard based on player's cash, we can extract out only the cash value for each player and ignore other game states.
+
+## Dynamic game state
 ```
 {
-
     currentPlayerLastMove: [[x,y], [x, y], [x,y]],
     currentPlayer: id
     players: [
@@ -231,10 +241,12 @@ data: {...}
     
 }
 
-
-[ 4, 5,6,7]
 ```
-# Board state (static)
+## Static game state
+### Board state
+
+// TODO
+```
 {
     // TODO
     [0,1] {
