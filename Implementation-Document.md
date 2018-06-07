@@ -291,10 +291,53 @@ serer:
     });
 ```
 
+# Data Validation
+Server side can perform data validation through `server/objects`. All the types in state will 
+have a coresponding schema. A schema looks like below:
+```
+const roomSchema = {
+    id: Types.isString,
+    name: Types.isString,
+    users: Types.isObjectOf(isUserState),
+};
+```
+A room object that matches this schema could be:
+```
+const room = {
+    id: 'room12',
+    name: 'nice room',
+    users: {}
+};
+```
 
+The basic types are defined in `server/objects/baseTypes`.
+To create a complex type(such as Room), we need to create a function that takes in value, and path, and return
+an array of validation errors. All the current types return an array of errors, so we can build on top of them.
 
+`value` is the value that we are validating, path is the relative path that leads to this value. For example:
+If we need to validate the room inside following state:
+```
+{
+    global: {
+        rooms: [{
+            id: 'room12',
+            name: 'nice room',
+            users: {}
+        }]
+    }
+}
+```
+The `value` is 
+```
+{
+    id: 'room12',
+    name: 'nice room',
+    users: {}
+}
+``` 
+and the `path` is `".global.rooms[0]"`.
 
-
+If there is no error, the validation function should return an empty array.
 
 # Hosting: 
 ## Naming convention
