@@ -50,6 +50,12 @@ data: {username: 'zebra'}
 // server will send back an clientId
 ```
 
+Client reconnect
+```
+type: RECONNECT
+data: {userId: '123'}
+```
+
 Client request join room
 ```
 type: JOIN
