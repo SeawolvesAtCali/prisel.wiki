@@ -1,3 +1,4 @@
+> This document is outdated
 # Terminology
 ## Game Board
 Game board is a rectangular n x m board where the game takes place
