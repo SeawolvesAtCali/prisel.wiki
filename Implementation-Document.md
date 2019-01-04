@@ -1,3 +1,4 @@
+> This document is outdated
 # Technologies:
 ## General:
 * [prettier](https://github.com/prettier/prettier) JavaScript code formatter
